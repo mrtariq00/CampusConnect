@@ -1,0 +1,82 @@
+[
+  {
+    "id": "f1",
+    "name": "Dr. Sarah Ahmed",
+    "designation": "Faculty Coordinator",
+    "department": "Computer Science",
+    "email": "sarah.ahmed@college.edu",
+    "phone": "+1 (555) 987-6543",
+    "type": "faculty",
+    "image": "/images/tsimg/Alisha-Farman.jpg"
+  },
+  {
+    "id": "f2",
+    "name": "Prof. James Khan",
+    "designation": "Faculty Coordinator",
+    "department": "Electrical Engineering",
+    "email": "james.khan@college.edu",
+    "phone": "+1 (555) 876-5432",
+    "type": "faculty",
+    "image": "/images/tsimg/Ameer.png"
+  },
+  {
+    "id": "f3",
+    "name": "Dr. Adeel Raza",
+    "designation": "Faculty Coordinator",
+    "department": "Mathematics",
+    "email": "adeel.raza@college.edu",
+    "phone": "+1 (555) 222-3333",
+    "type": "faculty",
+    "image": "/images/tsimg/scm.jpg"
+  },
+  {
+    "id": "f4",
+    "name": "Prof. Salman",
+    "designation": "Faculty Coordinator",
+    "department": "Physics",
+    "email": "maria.khan@college.edu",
+    "phone": "+1 (555) 444-5555",
+    "type": "faculty",
+    "image": "/images/tsimg/scm2.jpg"
+  },
+  {
+    "id": "s1",
+    "name": "Aisha Malik",
+    "designation": "Student Coordinator",
+    "department": "Computer Science",
+    "email": "aisha.malik@college.edu",
+    "phone": "+1 (555) 123-9876",
+    "type": "student",
+    "image": "/images/tsimg/scf.jpg"
+  },
+  {
+    "id": "s2",
+    "name": "Tariq Baloch",
+    "designation": "Student Coordinator",
+    "department": "Business Administration",
+    "email": "tariq.baloch@college.edu",
+    "phone": "+1 (555) 654-3210",
+    "type": "student",
+    "image": "/images/tsimg/scm2.jpg"
+  },
+  {
+    "id": "s3",
+    "name": "Ali Raza",
+    "designation": "Student Coordinator",
+    "department": "Electrical Engineering",
+    "email": "ali.raza@college.edu",
+    "phone": "+1 (555) 777-8888",
+    "type": "student",
+    "image": "/images/tsimg/Shaki- Ali.png"
+  },
+  {
+    "id": "s4",
+    "name": "Fatima Noor",
+    "designation": "Student Coordinator",
+    "department": "Economics",
+    "email": "fatima.noor@college.edu",
+    "phone": "+1 (555) 999-0000",
+    "type": "student",
+    "image": "/images/tsimg/Mahnaz.png"
+  }
+]

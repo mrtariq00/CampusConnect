@@ -1,0 +1,18 @@
+/* Fullscreen overlay for intro */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  background: #101828 ; /* dark indigo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050;
+}
+
+/* Intro text style */
+.intro-text {
+  font-size: 3rem;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+}

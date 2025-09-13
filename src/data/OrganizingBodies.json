@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Student Affairs Office",
+    "desc": "Oversees student welfare, campus policies, and event approvals. It serves as the backbone for maintaining a positive and safe campus environment.",
+    "image": "/images/studentaffai.jpg"
+  },
+  {
+    "name": "Technical Society",
+    "desc": "Drives hackathons, tech talks, coding competitions, and project exhibitions, empowering students with technical knowledge and innovation skills.",
+    "image": "/images/technolgoy.png"
+  },
+  {
+    "name": "Cultural Club",
+    "desc": "Manages music nights, drama, arts, and cultural fests, celebrating diversity and creativity within the student community.",
+    "image": "/images/cultureclub.jpg"
+  },
+  {
+    "name": "Sports Committee",
+    "desc": "Organizes inter-college tournaments, athletics meets, and fitness initiatives, promoting teamwork, discipline, and healthy lifestyles.",
+    "image": "/images/sports committee.jpg"
+  }
+]

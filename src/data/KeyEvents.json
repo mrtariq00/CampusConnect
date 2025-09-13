@@ -1,0 +1,38 @@
+[
+  {
+    "month": "March",
+    "title": "TechFest",
+    "type": "Technical",
+    "desc": "A national-level event showcasing student innovations, coding challenges, and project exhibitions."
+  },
+  {
+    "month": "June",
+    "title": "Hackathon",
+    "type": "Technical",
+    "desc": "A 36-hour coding marathon where students develop real-world software solutions."
+  },
+  {
+    "month": "December",
+    "title": "Annual Day",
+    "type": "Cultural",
+    "desc": "Celebration with cultural performances, awards, and campus-wide participation."
+  },
+  {
+    "month": "February",
+    "title": "Music Night",
+    "type": "Cultural",
+    "desc": "An evening of live music bands and student performances."
+  },
+  {
+    "month": "April",
+    "title": "Dance Competition",
+    "type": "Cultural",
+    "desc": "Inter-college dance performances with contemporary and traditional styles."
+  },
+  {
+    "month": "January",
+    "title": "Sports Meet",
+    "type": "Sports",
+    "desc": "Athletics, cricket, football, and inter-college sports competitions."
+  }
+]

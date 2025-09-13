@@ -1,0 +1,15 @@
+.event-card {
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  background-color: #1e2939;
+}
+
+.event-card:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.event-img {
+  height: 250px;
+  object-fit: cover;
+}

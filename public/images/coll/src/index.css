@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+a{
+  text-decoration: none;
+  color: white;
+}
+ .ourbg{
+  background-color:#1e2939 !important;
+ }
+ .ourbg3 {
+  background-color: #364153;
+}

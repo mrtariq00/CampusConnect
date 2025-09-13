@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Computer Science",
+    "img": "/images/Computer department.jpg",
+    "desc": "Offers programs in AI, data science, and software engineering, preparing students for cutting-edge careers."
+  },
+  {
+    "name": "Electrical Engineering",
+    "img": "/images/electrical-engineering.jpg",
+    "desc": "Focuses on electronics, communication systems, and renewable energy innovations."
+  },
+  {
+    "name": "Mechanical Engineering",
+    "img": "/images/mechanical.webp",
+    "desc": "Specializes in robotics, thermal engineering, and industrial design."
+  },
+  {
+    "name": "Civil Engineering",
+    "img": "/images/Civial.jpg",
+    "desc": "Covers structural design, urban planning, and sustainable infrastructure development."
+  },
+  {
+    "name": "Business Management",
+    "img": "/images/Business manegemnet.jpg",
+    "desc": "Provides strong foundations in finance, marketing, and entrepreneurship."
+  },
+  {
+    "name": "Architecture",
+    "img": "/images/arcitic.jpg",
+    "desc": "Encourages creativity in building design with a focus on sustainability and aesthetics."
+  }
+]
