@@ -38,15 +38,17 @@ college-events/
 │   │   ├── Gallery.jsx
 │   │   ├── Register.jsx
 │   │   ├── Contact.jsx
-│   │   ├── FAQ.jsx
+│   │   ├── Feedback.jsx
+│   │   ├── Calendar.jsx
 │   │   └── NotFound.jsx
 │   │
 │   ├── data/
-│   │   └── events.js        # Sample event data
-│   │
-│   └── utils/
-│       └── date.js          # Date formatting helper
-│
+│       └── Contact.json   #Teachers data
+│       └── EventsData.json      #Events Data
+│       └── Departments.json     #Departments Data
+│       └── OrganizingBodies.json     #OrganizingBodies Data
+│       └── KeyEvents.json     #KeyEvents Data
+│ 
 └── package.json
 ```
 
