@@ -4,6 +4,7 @@ import { Award, Users, BookOpen } from "lucide-react";
 import Departments from "../data/Departments.json"
 import KeyEvents from "../data/KeyEvents.json"
 import OrganizingBodies from "../data/OrganizingBodies.json"
+import Highlights from "../data/Highlights.json"
 
 export default function About() {
   return (
@@ -174,24 +175,7 @@ export default function About() {
         <section>
           <h2 className="h4 fw-bold text-center mb-4">Campus Highlights</h2>
           <div className="row g-3">
-            {[
-              {
-                img: "/images/campusimage/19a7329e92aaa4ee0ffeb28b66587d16.webp",
-                desc: "Our modern auditorium for seminars & events.",
-              },
-              {
-                img: "/images/campusimage/library.webp",
-                desc: "Central library with thousands of resources.",
-              },
-              {
-                img: "/images/campusimage/Woodside_WisconsinDellsCenter-1.jpg",
-                desc: "Sports complex for indoor & outdoor activities.",
-              },
-              {
-                img: "/images/campusimage/Elms_MADE_lead.jpg",
-                desc: "Student innovation labs and maker spaces.",
-              },
-            ].map((item, i) => (
+            {Highlights.map((item, i) => (
               <motion.div
                 key={i}
                 className="col-md-3 col-6 text-center"

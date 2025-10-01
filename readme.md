@@ -48,6 +48,7 @@ college-events/
 │       └── Departments.json     #Departments Data
 │       └── OrganizingBodies.json     #OrganizingBodies Data
 │       └── KeyEvents.json     #KeyEvents Data
+│       └── Highlights.json     #Highlights Data
 │ 
 └── package.json
 ```

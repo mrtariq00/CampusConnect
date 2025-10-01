@@ -18,7 +18,7 @@ const modalVariants = {
   exit: { scale: 0.7, opacity: 0, y: 50 },
 };
 
-const WelcomePopup = ({ isOpen, onClose }) => {
+const WelcomePopup = ({ isOpen, onClose, onLogout }) => {
   const [name, setName] = useState("");
   const [role, setRole] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -69,6 +69,11 @@ const WelcomePopup = ({ isOpen, onClose }) => {
     setName("");
     setRole("");
     setSubmitted(false);
+
+    // 👉 Tell parent to reopen popup
+    if (onLogout) {
+      onLogout();
+    }
   };
 
   return (
@@ -76,7 +81,8 @@ const WelcomePopup = ({ isOpen, onClose }) => {
       {loggedInUser && (
         <div className="absolute top-25 right-4 ourbg-muted text-white px-4 py-2 rounded-full shadow-lg flex items-center gap-3 z-50">
           <span>
-            <CgProfile className="inline" /> Hello, <strong>{loggedInUser.name}</strong> ({loggedInUser.role})
+            <CgProfile className="inline" /> Hello,{" "}
+            <strong>{loggedInUser.name}</strong> ({loggedInUser.role})
           </span>
           <button
             onClick={handleLogout}
@@ -105,10 +111,12 @@ const WelcomePopup = ({ isOpen, onClose }) => {
               {!submitted ? (
                 <>
                   <h2 className="text-3xl font-extrabold text-gray-800 mb-3 drop-shadow">
-                    ✨ Welcome to <span className="text-blue-600">Campus Connect</span>!
+                    ✨ Welcome to{" "}
+                    <span className="text-blue-600">Campus Connect</span>!
                   </h2>
                   <p className="text-gray-600 mb-6 text-sm">
-                    Let’s get you started. Please tell us a little about yourself.
+                    Let’s get you started. Please tell us a little about
+                    yourself.
                   </p>
 
                   <form onSubmit={handleSubmit} className="space-y-6">
@@ -158,7 +166,9 @@ const WelcomePopup = ({ isOpen, onClose }) => {
                     🎉 Welcome, <span className="text-blue-600">{name}!</span>
                   </h2>
                   <p className="text-lg text-gray-600 mb-8">
-                    We’re excited to have you here as a <span className="font-semibold">{role}</span>. Enjoy exploring Campus Connect!
+                    We’re excited to have you here as a{" "}
+                    <span className="font-semibold">{role}</span>. Enjoy
+                    exploring Campus Connect!
                   </p>
                   <p className="text-sm text-gray-400 animate-pulse">
                     Closing in 3.5 seconds...

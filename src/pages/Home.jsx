@@ -14,12 +14,10 @@ export default function Home() {
   const students = contacts.filter((c) => c.type === "student");
   const displayed = view === "faculty" ? faculty : students;
 
-  const [showIntro, setShowIntro] = useState(false); // default false
-  const [showPopup, setShowPopup] = useState(false);
-  const [username, setUsername] = useState(localStorage.getItem("username"));
+  const [showIntro, setShowIntro] = useState(false);
+  const [isPopupOpen, setIsPopupOpen] = useState(true);
 
   useEffect(() => {
-    // ✅ Check if intro already shown this session
     const introShown = sessionStorage.getItem("introShown");
 
     if (!introShown) {
@@ -28,26 +26,19 @@ export default function Home() {
         setShowIntro(false);
         sessionStorage.setItem("introShown", "true");
 
-        // ✅ Only show popup if user not already logged in
-        if (!localStorage.getItem("username")) {
-          setShowPopup(true);
+        // show popup if not logged in
+        if (!localStorage.getItem("campusUser")) {
+          setIsPopupOpen(true);
         }
       }, 2500);
 
       return () => clearTimeout(timer);
     } else {
-      // ✅ Skip intro, but check popup
-      if (!localStorage.getItem("username")) {
-        setShowPopup(true);
+      if (!localStorage.getItem("campusUser")) {
+        setIsPopupOpen(true);
       }
     }
   }, []);
-
-  const handleLogout = () => {
-    localStorage.removeItem("username");
-    setUsername(null);
-    setShowPopup(true); // show popup again after logout
-  };
 
   const old = EventsData.filter((p) => p.old);
   const upcoming = EventsData.filter((p) => p.upcoming);
@@ -77,12 +68,9 @@ export default function Home() {
 
       {/* ================= Welcome Popup ================= */}
       <WelcomePopup
-        isOpen={showPopup}
-        onClose={() => {
-          setShowPopup(false);
-          const storedUser = localStorage.getItem("username");
-          if (storedUser) setUsername(storedUser);
-        }}
+        isOpen={isPopupOpen}
+        onClose={() => setIsPopupOpen(false)}
+        onLogout={() => setIsPopupOpen(true)} // 👈 reopen popup on logout
       />
 
       {/* ================= Main Content ================= */}
@@ -92,32 +80,15 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
         >
-          {/* Welcome Header */}
           <div className="text-center mb-5">
-            {username ? (
-              <>
-                <h1 className="fw-bold mb-3 mt-5">
-                  👋 Welcome back, {username}!
-                </h1>
-                <button
-                  className="btn btn-danger btn-sm"
-                  onClick={handleLogout}
-                >
-                  Logout
-                </button>
-              </>
-            ) : (
-              <>
-                <h1 className="fw-bold mb-3 mt-5">
-                  Welcome to College Events
-                </h1>
-                <p>
-                  Stay updated with campus events, competitions, and cultural
-                  programs. Register online to join the action — from fests and
-                  seminars to sports and workshops. Discover, connect, and grow.
-                </p>
-              </>
-            )}
+            <h1 className="fw-bold mb-3 mt-5">
+              Welcome to College Events
+            </h1>
+            <p>
+              Stay updated with campus events, competitions, and cultural
+              programs. Register online to join the action — from fests and
+              seminars to sports and workshops. Discover, connect, and grow.
+            </p>
           </div>
 
           {/* Upcoming Events */}
@@ -158,7 +129,6 @@ export default function Home() {
             </button>
           </div>
 
-          {/* Coordinator Cards */}
           <div className="row g-4">
             {displayed.map((c) => (
               <div className="col-12 col-md-3" key={c.id}>

@@ -23,22 +23,28 @@ const formatDateTime = (date, time) => {
 
 export default function EventCard({ event }) {
   const [bookmarked, setBookmarked] = useState(false);
+  const [isPast, setIsPast] = useState(false);
 
-  // ✅ Load bookmark state from localStorage
+  // ✅ Load bookmark state
   useEffect(() => {
     const saved = JSON.parse(localStorage.getItem("bookmarks")) || [];
     setBookmarked(saved.includes(event.id));
   }, [event.id]);
 
-  // ✅ Toggle bookmark and update localStorage
+  // ✅ Check if event is outdated
+  useEffect(() => {
+    const eventDateTime = new Date(event.date + " " + event.time);
+    setIsPast(eventDateTime < new Date());
+  }, [event.date, event.time]);
+
   const handleBookmark = () => {
     const saved = JSON.parse(localStorage.getItem("bookmarks")) || [];
     let updated;
 
     if (saved.includes(event.id)) {
-      updated = saved.filter((id) => id !== event.id); // remove
+      updated = saved.filter((id) => id !== event.id);
     } else {
-      updated = [...saved, event.id]; // add
+      updated = [...saved, event.id];
     }
 
     localStorage.setItem("bookmarks", JSON.stringify(updated));
@@ -97,13 +103,20 @@ export default function EventCard({ event }) {
           >
             View Details
           </Link>
-          <Link
-            to="/register"
-            state={{ eventId: event.id }}
-            className="btn btn-primary btn-sm"
-          >
-            Register
-          </Link>
+
+          {isPast ? (
+            <button className="btn btn-secondary btn-sm" disabled>
+              Expired
+            </button>
+          ) : (
+            <Link
+              to="/register"
+              state={{ eventId: event.id }}
+              className="btn btn-primary btn-sm"
+            >
+              Register
+            </Link>
+          )}
         </div>
       </div>
     </motion.div>
